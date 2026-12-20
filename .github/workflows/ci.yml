@@ -16,7 +16,7 @@ jobs:
     name: Rust formatting
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Nightly because rustfmt.toml uses nightly-only options
       # (imports_granularity, format_strings). Mirrors `just fmt-check`.
@@ -31,7 +31,7 @@ jobs:
     name: Frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: oven-sh/setup-bun@v2
 
@@ -54,7 +54,7 @@ jobs:
     outputs:
       code: ${{ steps.filter.outputs.code }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Gates the (slow) macOS job so doc- and bead-only commits don't spin one
       # up. This is a job-level filter rather than a workflow-level `paths:` on
@@ -85,7 +85,7 @@ jobs:
     if: needs.changes.outputs.code == 'true'
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Pinned rather than trusting the image's preinstalled Rust:
       # build-mcp-sidecar.sh derives its target triple from
