@@ -102,7 +102,7 @@ jobs:
       # Caches bun's *download* cache (shared by the root install and the
       # sidecar's), never the compiled sidecar itself — see the sidecar step.
       - name: Cache bun downloads
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock', 'mcp-sidecar/bun.lock') }}
