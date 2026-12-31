@@ -62,7 +62,7 @@ jobs:
       # a required status check, whereas a workflow filtered out by `paths:`
       # never reports at all and leaves the PR blocked on a check that can
       # never arrive.
-      - uses: dorny/paths-filter@v3
+      - uses: dorny/paths-filter@v4
         id: filter
         with:
           filters: |
